@@ -1,5 +1,10 @@
 # Personal Knowledge — Update Log
 
+## 2026-12-28
+* **Update**: [Code Hygiene](/conventions/code-hygiene.md) gained a **Surfacing Backend Errors** section: frontends display the backend error payload's `kind` and `message` verbatim and never hide, reword, summarize, or swallow it; calling clients (SDKs, BFFs, proxies, `src/clients/`) pass upstream status, `kind`, and `message` through intact, because callers may be iOS apps or other services and the backend is the only place that knows what failed. Unclear wording is fixed in the backend, once, for every client.
+* **Update**: [Before Coding](/conventions/before-coding.md) gained **Find What Else Must Change**: every code change searches its repository for wiki or docs pages, `llms.txt`/`llms-full.txt` and other agent-facing files, and other clients (web, iOS, CLI, SDKs, generated code) that describe or call the changed behavior, and updates them in the same change.
+* **Update**: Promoted both rules into [AGENTS.md](/AGENTS.md), [CLAUDE.md](/CLAUDE.md), and the Droid snippet in [USAGE.md](/USAGE.md), and refreshed both indexes.
+
 ## 2026-10-08
 * **Creation**: Added [Before Coding](/conventions/before-coding.md), adapted from Ponytail's decision ladder: establish the need, search for reusable code, prefer built-in capabilities and installed dependencies, then implement the minimum necessary. Existing implementation and safety requirements still apply.
 * **Update**: Added the guidance before the implementation rules in [AGENTS.md](/AGENTS.md), [CLAUDE.md](/CLAUDE.md), and the Droid snippet in [USAGE.md](/USAGE.md); included it in both indexes, Pi contextFiles, and the GitHub API path table.

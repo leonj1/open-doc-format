@@ -21,6 +21,9 @@ features, native platform capabilities, and installed dependencies before
 writing the smallest necessary change. Avoid scaffolding for hypothetical needs.
 Preserve explicit requirements, validation, security, accessibility, and data-loss
 protection; the implementation rules below still apply, including required tests.
+Every change also searches the repo for wiki or docs pages, `llms.txt`/`llms-full.txt`,
+and other clients (web, iOS, CLI, SDKs, generated code) that describe or call the
+changed behavior, and updates them in the same change. Recheck before finishing.
 Full guidance: [Before Coding](conventions/before-coding.md).
 
 ## Key Rules (applied to all code in this project)
@@ -134,6 +137,14 @@ try/catch and no helpers.
 - Go: return `(value, error)`. TypeScript: use discriminated unions. Python: return union types.
 - Exceptions are for truly unrecoverable situations only. Never use try/catch as control flow.
 - Name error values after the domain fact that failed (`OutOfStock`), never after a transport outcome (`Conflict`, `status: 400`).
+
+### Surfacing Backend Errors
+- Errors from backend APIs reach the user exactly as sent: the frontend shows the
+  payload's `kind` and `message` verbatim. No generic "Something went wrong", no
+  rewording, summarizing, truncating, or swallowing (empty lists, stale data, silent no-ops).
+- Calling clients (SDKs, `src/clients/`, BFFs, proxies) pass upstream status, `kind`,
+  and `message` through intact. Callers may be iOS apps or other services.
+- Fix unclear wording in the backend, never in each client.
 
 ### Quality Tests
 Tests must prove exact results, state changes, boundary payloads, and prohibited

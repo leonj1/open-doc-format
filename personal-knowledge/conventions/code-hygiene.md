@@ -1,9 +1,9 @@
 ---
 type: Convention
 title: Code Hygiene
-description: Default conventions for the areas the other documents leave open — linting and formatting, logging in every language, comments and docstrings, database migrations, API versioning, and frontend state management and styling.
-tags: [conventions, linting, formatting, logging, comments, docstrings, migrations, api-versioning, frontend, state-management, styling, defaults]
-timestamp: 2026-10-05T00:00:00Z
+description: Default conventions for the areas the other documents leave open — linting and formatting, logging in every language, comments and docstrings, database migrations, API versioning, surfacing backend errors verbatim to frontends and calling clients, and frontend state management and styling.
+tags: [conventions, linting, formatting, logging, comments, docstrings, migrations, api-versioning, error-surfacing, frontend, state-management, styling, defaults]
+timestamp: 2026-12-28T00:00:00Z
 ---
 
 # Scope
@@ -100,6 +100,18 @@ APIs are versioned by URL path prefix, and a version is a promise about response
 - **Error payload is stable within a version.** Every error response in a version has the same shape: `{ "error": { "kind": "OutOfStock", "message": "..." } }`, where `kind` is the domain error name from the service's `Result`, never a numeric code.
 - **Internal and local-only services** (home lab tools behind the network boundary, single-consumer backends) still use `/v1/`. The cost is one path segment; the benefit is never having to retrofit it.
 
+# Surfacing Backend Errors
+
+An error returned by a backend API reaches the user exactly as the backend sent it. Frontends and calling clients display or propagate it; they never hide, rewrite, or summarize it. The caller may be a web app, an iOS app, a CLI, or another service, and the backend is the one place that knows what failed. Each caller that rewords an error invents its own version of the truth, and the person debugging sees "Something went wrong" instead of `OutOfStock`.
+
+- **Show the backend's error verbatim.** Render the `kind` and `message` from the [error payload](#api-versioning) as received. No generic replacements ("Something went wrong", "Please try again"), no truncation, no paraphrase, no mapping of `kind` to friendlier frontend copy.
+- **Never swallow an error.** A failed request never renders as an empty list, a stale cached value, a spinner that never ends, or a silent no-op. Showing nothing is hiding, and a silent fallback is forbidden by [Literal Requirements and Fallbacks](/conventions/code-structure.md#literal-requirements-and-fallbacks).
+- **Calling clients pass errors through intact.** A client in `src/clients/`, an SDK, a BFF, or a proxy that calls another API carries the upstream status, `kind`, and `message` unchanged in its `Result` error. It does not collapse distinct errors into one generic kind or replace the upstream message with its own.
+- **Fix wording at the source.** If an error message is unclear to users, change it in the backend service that produces it, so every client — web, iOS, CLI — gets the fix at once.
+- **Non-JSON failures are surfaced too.** When the response is not the standard payload (a gateway HTML page, a timeout, a network failure), show the status and raw body or the transport error text as received, rather than a placeholder.
+- **Secrets are the backend's job.** The backend decides what a message may contain; it never puts secrets or stack traces in an error payload. Frontends do not filter messages as a substitute for that.
+- **Test it.** Frontend and client tests feed a Fake backend error and assert the exact `kind` and `message` appear in the rendered output or the returned `Result`.
+
 # Frontend State Management and Styling
 
 These extend [ReactJS Component Authoring](/conventions/react-components.md). Keep state as local as it can be and as typed as the backend.
@@ -120,6 +132,7 @@ Rules that apply everywhere:
 - **No global store for server data.** Fetched data is cached and invalidated by the query layer; copying it into a store creates a second source of truth.
 - **Each store is a typed object with behavior**, exposing actions such as `open()` and `close()`, never a raw `set` the component calls with arbitrary fields. This is the frontend form of [no setters](/conventions/code-structure.md#no-getters-or-setters).
 - **Side effects live in hooks**, one hook per file, under `src/hooks/`. Components render; they do not fetch, subscribe, or time.
+- **Query errors render the backend error.** A TanStack Query `error` is displayed with the backend's `kind` and `message` verbatim, per [Surfacing Backend Errors](#surfacing-backend-errors); never a generic fallback string.
 - **Types come from the API contract.** Request and response types are generated from the backend's OpenAPI document or shared from a `src/models/` package, never hand-copied.
 - **Context is for dependency injection, not state.** A `React.Context` carries an injected client or logger so tests can swap in a Fake; it does not carry frequently changing values.
 

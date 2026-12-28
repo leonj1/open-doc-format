@@ -17,12 +17,12 @@ Personal software development practices, home lab infrastructure, network topolo
 
 ## Development Conventions
 
-* [Before Coding](https://github.com/leonj1/open-doc-format/blob/master/personal-knowledge/conventions/before-coding.md) — Decide whether new code is needed, reuse existing solutions, and choose the smallest sufficient change before implementation.
+* [Before Coding](https://github.com/leonj1/open-doc-format/blob/master/personal-knowledge/conventions/before-coding.md) — Decide whether new code is needed, reuse existing solutions, choose the smallest sufficient change, and update the docs, llms.txt files, and other clients in the repo that depend on it.
 * [Language Preferences](https://github.com/leonj1/open-doc-format/blob/master/personal-knowledge/conventions/languages.md) — TypeScript, Python, Go, Java, Rust
 * [Project Structure](https://github.com/leonj1/open-doc-format/blob/master/personal-knowledge/conventions/project-structure.md) — services, clients, models, routes, and middleware under src/; tests, test-support code, and all Fake classes in tests/
 * [ReactJS Component Authoring](https://github.com/leonj1/open-doc-format/blob/master/personal-knowledge/conventions/react-components.md) — Components stay within 700 total lines, import functions from their own files, and decompose long JSX into independent components
 * [Code Structure and Patterns](https://github.com/leonj1/open-doc-format/blob/master/personal-knowledge/conventions/code-structure.md) — Stable I/O interfaces isolate external changes; Fakes test consumers without replacing real-boundary tests; Elegant Objects rules applied (no null, no getters, class caps, no DI framework); quality tests prove behavior and contracts
-* [Code Hygiene](https://github.com/leonj1/open-doc-format/blob/master/personal-knowledge/conventions/code-hygiene.md) — Defaults for linting, logging, comments, migrations, API versioning, and frontend state and styling
+* [Code Hygiene](https://github.com/leonj1/open-doc-format/blob/master/personal-knowledge/conventions/code-hygiene.md) — Defaults for linting, logging, comments, migrations, API versioning, surfacing backend errors verbatim, and frontend state and styling
 * [Choosing Data Structures](https://github.com/leonj1/open-doc-format/blob/master/personal-knowledge/conventions/data-structures.md) — Most constrained structure that fits the problem; lists and maps are last resorts, not defaults
 * [Naming Conventions](https://github.com/leonj1/open-doc-format/blob/master/personal-knowledge/conventions/naming.md) — Elegant Objects class names; no action or role names ending in -er/-or; verbs for manipulators, nouns for builders, adjectives for booleans
 * [Configuration Management](https://github.com/leonj1/open-doc-format/blob/master/personal-knowledge/conventions/configuration.md) — Config files, env vars, .env, explicit function arguments, and required values without implicit fallbacks

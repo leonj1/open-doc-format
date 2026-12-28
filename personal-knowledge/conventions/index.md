@@ -1,8 +1,8 @@
 # Concepts
 
-* [Before Coding](before-coding.md) — Decide whether new code is needed, reuse existing solutions, and choose the smallest sufficient change before implementation.
+* [Before Coding](before-coding.md) — Decide whether new code is needed, reuse existing solutions, choose the smallest sufficient change, and find the docs, llms.txt files, and other clients in the repo that must change with it.
 * [Choosing Data Structures](data-structures.md) — Pick the most constrained structure whose operations match the problem; lists and maps are permissive last resorts that allow invalid states to be saved.
-* [Code Hygiene](code-hygiene.md) — Default conventions for linting and formatting, logging in every language, comments and docstrings, database migrations, API versioning, and frontend state management and styling.
+* [Code Hygiene](code-hygiene.md) — Default conventions for linting and formatting, logging in every language, comments and docstrings, database migrations, API versioning, surfacing backend errors verbatim, and frontend state management and styling.
 * [Code Structure and Patterns](code-structure.md) — Stable I/O interfaces isolate external contract changes; Fakes under tests/ exercise consumers without replacing real-boundary tests; Elegant Objects rules (no null, no getters, class caps, final or abstract, no DI framework); quality tests prove behavior, contracts, errors, and side effects.
 * [Configuration Management](configuration.md) — How I handle config files, environment variables, credentials, explicit function arguments, and required values without implicit fallbacks.
 * [Dependencies and Default Libraries](dependencies.md) — Always use latest library versions with pinned lockfiles. Vendoring for Go. Go defaults: mux and zerolog. For other languages, follow industry standards.
