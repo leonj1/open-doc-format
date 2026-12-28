@@ -3,7 +3,7 @@ type: Reference
 title: USAGE — How Agents Reference This OKF Bundle
 description: Reference paths for CLAUDE.md, AGENTS.md, and pi settings. Bundle is in a private GitHub repo — agents access it via gh CLI or local clone.
 tags: [reference, usage, agents, claude-code, droid, pi, codestructure]
-timestamp: 2026-10-08T00:00:00Z
+timestamp: 2026-12-28T00:00:00Z
 ---
 
 # Overview
@@ -136,7 +136,7 @@ Create `.factory/skills/personal-conventions/SKILL.md`:
 ```yaml
 ---
 name: personal-conventions
-description: Jose's coding conventions — deciding whether and what to code, I/O interfaces, manual DI, Elegant Objects rules (no null, no getters, class caps), size limits, route and middleware discipline, code hygiene defaults, commit format, and project structure. Apply when exploring, designing, writing, or reviewing code.
+description: Jose's coding conventions — deciding whether and what to code, updating docs/llms.txt/other clients with every change, surfacing backend errors verbatim, I/O interfaces, manual DI, Elegant Objects rules (no null, no getters, class caps), size limits, route and middleware discipline, code hygiene defaults, commit format, and project structure. Apply when exploring, designing, writing, or reviewing code.
 ---
 
 # Jose's Coding Conventions
@@ -152,6 +152,9 @@ features, native platform capabilities, and installed dependencies before
 writing the smallest necessary change. Avoid scaffolding for hypothetical needs.
 Preserve explicit requirements, validation, security, accessibility, and data-loss
 protection; the implementation rules below still apply, including required tests.
+Every change also searches the repo for wiki or docs pages, `llms.txt`/`llms-full.txt`,
+and other clients (web, iOS, CLI, SDKs, generated code) that describe or call the
+changed behavior, and updates them in the same change. Recheck before finishing.
 Full guidance: ~/src/open-doc-format/personal-knowledge/conventions/before-coding.md.
 
 ## Key Rules
@@ -168,6 +171,7 @@ Full guidance: ~/src/open-doc-format/personal-knowledge/conventions/before-codin
 - Never default to lists/maps — pick the most constrained structure whose operations match the problem (priority queue, stack, queue, set, counter, ring buffer); enums/tagged unions over magic strings and boolean flags; wrap raw structures in domain classes; a plain list or map requires a stated justification (full guidance: conventions/data-structures.md)
 - No static classes or properties — everything is an instance
 - Result types over exceptions — never use exceptions for control flow
+- Backend API errors are surfaced verbatim — frontends show the payload's `kind` and `message` as sent, and calling clients (SDKs, BFFs, `src/clients/`) pass upstream status, `kind`, and `message` through intact; never hide, reword, summarize, or swallow them, since callers may be iOS apps (full guidance: conventions/code-hygiene.md Surfacing Backend Errors)
 - Quality tests prove exact results, state changes, boundary payloads, and prohibited side effects; a success flag alone is insufficient
 - Classes <700 lines, functions <30 lines, max 2 indentations, ≤4 fields per class, <5 public methods per class, ≤5 methods per interface
 - Routes and endpoints never make I/O calls — delegate to services only; route classes use object names such as `HttpRoute` or `OrderEndpoint`, never `Handler` or `Controller`

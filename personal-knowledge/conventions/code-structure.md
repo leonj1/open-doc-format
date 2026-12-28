@@ -700,5 +700,5 @@ Fakes make consumer behavior testable without real external dependencies, but th
 - [Project Structure](/conventions/project-structure.md) — where things live on disk
 - [Configuration Management](/conventions/configuration.md) — how IO clients get their connection strings
 - [Dependencies and Libraries](/conventions/dependencies.md) — no DI framework, manual injection
-- [Code Hygiene](/conventions/code-hygiene.md) — linting, formatting, logging, comments, migrations, API versioning, frontend state and styling
+- [Code Hygiene](/conventions/code-hygiene.md) — linting, formatting, logging, comments, migrations, API versioning, surfacing backend errors verbatim, frontend state and styling
 - [Elegant Objects](/references/elegant-objects.md) — source of the Object Design rules above
